@@ -1,0 +1,415 @@
+/* ============================================================================
+ * HMS Design System — Unslop Discipline + Magic UI Motion Components
+ * Clinical palette: Deep Slate Ink + Medical Teal + Crisp Neutral Surfaces
+ * Zero purple/neon slop · Strict tokens · prefers-reduced-motion respected
+ * ============================================================================ */
+
+:root {
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-ring: rgba(15, 118, 110, 0.22);
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+ * Core Surfaces & Controls (Unslop Token Discipline)
+ * -------------------------------------------------------------------------- */
+.hms-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hms-input,
+.hms-select,
+.hms-textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 0.575rem 0.8rem;
+  font-size: 0.875rem;
+  color: var(--ink-primary);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hms-input::placeholder,
+.hms-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.hms-input:focus,
+.hms-select:focus,
+.hms-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.hms-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.hms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+  text-decoration: none;
+}
+
+.hms-btn:active {
+  transform: translateY(1px);
+}
+
+.hms-btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.hms-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.hms-btn-secondary {
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.hms-btn-secondary:hover {
+  background-color: var(--surface-subtle);
+}
+
+.hms-btn-danger {
+  background-color: #be123c;
+  color: #ffffff;
+}
+
+.hms-btn-danger:hover {
+  background-color: #9f1239;
+}
+
+.hms-btn-ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: transparent;
+}
+
+.hms-btn-ghost:hover {
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+}
+
+.hms-btn-sm {
+  padding: 0.375rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 0.5rem;
+}
+
+/* Tables */
+.hms-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+}
+
+.hms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.hms-table thead th {
+  background: #f8fafc;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.hms-table tbody td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--ink-primary);
+  vertical-align: middle;
+}
+
+.hms-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.hms-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.hms-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Sidebar Nav Links */
+.hms-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.575rem 0.8rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.hms-nav-link:hover {
+  background-color: var(--surface-subtle);
+  color: var(--ink-primary);
+}
+
+.hms-nav-link.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+/* ============================================================================
+ * Magic UI–Inspired Components (Vanilla CSS/JS, Clinical & Subtle)
+ * ============================================================================ */
+
+/* 1. Dot Pattern Background */
+.magic-dot-bg {
+  background-image: radial-gradient(rgba(15, 118, 110, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.magic-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 2. Magic Card (Mouse-tracking radial spotlight surface) */
+.magic-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.magic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(15, 118, 110, 0.09),
+    transparent 68%
+  );
+  transition: opacity 250ms ease;
+}
+
+.magic-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.magic-card:hover::before {
+  opacity: 1;
+}
+
+.magic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Border Beam (Animated subtle conic perimeter sheen) */
+@keyframes hms-beam-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.magic-border-beam {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  overflow: hidden;
+  background: var(--border-hairline);
+}
+
+.magic-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(15, 118, 110, 0.75) 335deg,
+    rgba(20, 184, 166, 0.45) 350deg,
+    transparent 360deg
+  );
+  animation: hms-beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+.magic-border-beam-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--surface-card);
+  border-radius: calc(1.25rem - 1.5px);
+}
+
+/* 4. Shimmer Button */
+@keyframes hms-shimmer {
+  0%   { transform: translateX(120%); }
+  100% { transform: translateX(-120%); }
+}
+
+.magic-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.magic-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(120%);
+  pointer-events: none;
+}
+
+.magic-shimmer-btn:hover::after {
+  animation: hms-shimmer 750ms ease;
+}
+
+/* 5. Blur Fade Entrance */
+@keyframes hms-blur-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.blur-fade {
+  animation: hms-blur-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--bf-delay, 0ms);
+}
+
+/* 6. Animated List Entry */
+.magic-list-item {
+  transition: background-color 150ms ease, transform 160ms ease;
+}
+
+.magic-list-item:hover {
+  transform: translateX(-2px);
+}
+
+/* 7. Shiny Status Label */
+.magic-badge-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Print optimization */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .hms-card, .magic-card { box-shadow: none !important; border-color: #cbd5e1 !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+}
+
+/* Strictly honor reduced motion preferences (Unslop Accessibility Pillar) */
+@media (prefers-reduced-motion: reduce) {
+  .blur-fade,
+  .magic-border-beam::before,
+  .magic-shimmer-btn:hover::after {
+    animation: none !important;
+  }
+  .magic-card,
+  .magic-card::before,
+  .hms-btn,
+  .hms-nav-link,
+  .hms-table tbody tr,
+  .magic-list-item {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
